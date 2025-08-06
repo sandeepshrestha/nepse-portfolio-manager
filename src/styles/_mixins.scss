@@ -1,0 +1,271 @@
+// SCSS Mixins for NEPSE Portfolio Manager
+// Reusable mixins for common patterns
+
+// Responsive breakpoints
+@mixin mobile-only {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: #{$breakpoint-md}) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: #{$breakpoint-lg}) {
+    @content;
+  }
+}
+
+@mixin large-up {
+  @media (min-width: #{$breakpoint-xl}) {
+    @content;
+  }
+}
+
+// Button styles
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all $duration-normal $ease-standard;
+  border-radius: $radius-md;
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: $color-primary;
+  color: $color-white;
+  
+  &:hover:not(:disabled) {
+    background-color: $color-primary-hover;
+  }
+  
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px $color-focus-ring;
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background-color: transparent;
+  color: $color-secondary;
+  border-color: $color-border;
+  
+  &:hover:not(:disabled) {
+    background-color: $color-gray-50;
+    border-color: $color-gray-300;
+  }
+}
+
+@mixin button-danger {
+  @include button-base;
+  background-color: $color-error;
+  color: $color-white;
+  
+  &:hover:not(:disabled) {
+    background-color: darken($color-error, 10%);
+  }
+}
+
+// Card styles
+@mixin card {
+  background-color: $color-surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  border: 1px solid $color-border;
+}
+
+@mixin card-elevated {
+  @include card;
+  box-shadow: $shadow-md;
+}
+
+// Form elements
+@mixin input-base {
+  display: block;
+  width: 100%;
+  padding: $space-3 $space-4;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  transition: all $duration-normal $ease-standard;
+  
+  &:focus {
+    outline: none;
+    border-color: $color-focus;
+    box-shadow: 0 0 0 3px $color-focus-ring;
+  }
+  
+  &:disabled {
+    background-color: $color-gray-50;
+    color: $color-gray-400;
+    cursor: not-allowed;
+  }
+}
+
+// Market status colors
+@mixin market-positive {
+  color: $color-positive;
+  
+  &.bg {
+    background-color: lighten($color-positive, 45%);
+  }
+}
+
+@mixin market-negative {
+  color: $color-negative;
+  
+  &.bg {
+    background-color: lighten($color-negative, 35%);
+  }
+}
+
+@mixin market-neutral {
+  color: $color-neutral;
+  
+  &.bg {
+    background-color: $color-gray-100;
+  }
+}
+
+// Table styles
+@mixin table-base {
+  width: 100%;
+  border-collapse: collapse;
+  
+  th, td {
+    text-align: left;
+    padding: $space-3 $space-4;
+    border-bottom: 1px solid $color-border;
+  }
+  
+  th {
+    background-color: $color-gray-50;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+  
+  tbody tr:hover {
+    background-color: $color-gray-50;
+  }
+}
+
+// Loading states
+@mixin loading-skeleton {
+  background: linear-gradient(90deg, $color-gray-200 25%, $color-gray-100 50%, $color-gray-200 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// Flex utilities
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// Text utilities
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Focus styles
+@mixin focus-ring {
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px $color-focus-ring;
+  }
+}
+
+// Animation helpers
+@mixin transition($property: all) {
+  transition: #{$property} $duration-normal $ease-standard;
+}
+
+@mixin fade-in {
+  animation: fadeIn $duration-normal $ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY($space-4);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Modal styles
+@mixin modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: $z-modal-backdrop;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin modal-content {
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-2xl;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: $z-modal;
+}

@@ -1,0 +1,447 @@
+// Component styles for NEPSE Portfolio Manager
+// Reusable component styles
+
+// Buttons
+.btn {
+  @include button-base;
+  padding: $space-3 $space-4;
+  font-size: $font-size-base;
+  
+  &--small {
+    padding: $space-2 $space-3;
+    font-size: $font-size-sm;
+  }
+  
+  &--large {
+    padding: $space-4 $space-6;
+    font-size: $font-size-lg;
+  }
+  
+  &--primary {
+    @include button-primary;
+  }
+  
+  &--secondary {
+    @include button-secondary;
+  }
+  
+  &--danger {
+    @include button-danger;
+  }
+  
+  &--outline {
+    background-color: transparent;
+    border-color: currentColor;
+    
+    &:hover:not(:disabled) {
+      background-color: currentColor;
+      color: $color-white;
+    }
+  }
+}
+
+// Cards
+.card {
+  @include card;
+  padding: $space-6;
+  
+  &--elevated {
+    @include card-elevated;
+  }
+  
+  &--compact {
+    padding: $space-4;
+  }
+  
+  &__header {
+    margin-bottom: $space-4;
+    padding-bottom: $space-4;
+    border-bottom: 1px solid $color-border;
+    
+    h3, h4 {
+      margin-bottom: 0;
+    }
+  }
+  
+  &__body {
+    margin-bottom: $space-4;
+  }
+  
+  &__footer {
+    margin-top: $space-4;
+    padding-top: $space-4;
+    border-top: 1px solid $color-border;
+    @include flex-between;
+  }
+}
+
+// Form components
+.form-group {
+  margin-bottom: $space-4;
+  
+  label {
+    display: block;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+    margin-bottom: $space-2;
+    font-size: $font-size-sm;
+  }
+  
+  .help-text {
+    margin-top: $space-1;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+  }
+  
+  &.error {
+    input, select, textarea {
+      border-color: $color-error;
+      
+      &:focus {
+        border-color: $color-error;
+        box-shadow: 0 0 0 3px rgba($color-error, 0.1);
+      }
+    }
+    
+    .help-text {
+      color: $color-error;
+    }
+  }
+}
+
+// Modal
+.modal {
+  @include modal-backdrop;
+  opacity: 0;
+  visibility: hidden;
+  @include transition();
+  
+  &:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  &__content {
+    @include modal-content;
+    padding: $space-6;
+    width: 100%;
+    max-width: $max-width-lg;
+    margin: $space-4;
+    
+    @include mobile-only {
+      margin: $space-2;
+      padding: $space-4;
+    }
+  }
+  
+  &__header {
+    @include flex-between;
+    margin-bottom: $space-6;
+    padding-bottom: $space-4;
+    border-bottom: 1px solid $color-border;
+    
+    h3 {
+      margin: 0;
+    }
+  }
+  
+  &__close {
+    background: none;
+    border: none;
+    font-size: $font-size-xl;
+    cursor: pointer;
+    color: $color-text-secondary;
+    padding: $space-1;
+    
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+  
+  &__body {
+    margin-bottom: $space-6;
+  }
+  
+  &__footer {
+    @include flex-between;
+    padding-top: $space-4;
+    border-top: 1px solid $color-border;
+    gap: $space-3;
+  }
+}
+
+// Navigation tabs
+.nav-tabs {
+  display: flex;
+  border-bottom: 1px solid $color-border;
+  margin-bottom: $space-6;
+  overflow-x: auto;
+  
+  .nav-tab {
+    padding: $space-3 $space-4;
+    background: none;
+    border: none;
+    color: $color-text-secondary;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    @include transition();
+    
+    &:hover {
+      color: $color-text-primary;
+      background-color: $color-gray-50;
+    }
+    
+    &.active {
+      color: $color-primary;
+      border-bottom-color: $color-primary;
+    }
+  }
+}
+
+.tab-content {
+  display: none;
+  
+  &.active {
+    display: block;
+    @include fade-in;
+  }
+}
+
+// Tables
+.table-container {
+  overflow-x: auto;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+}
+
+.table {
+  @include table-base;
+  margin-bottom: 0;
+  
+  th {
+    position: sticky;
+    top: 0;
+    background-color: $color-gray-50;
+    z-index: 1;
+  }
+  
+  &--striped tbody tr:nth-child(even) {
+    background-color: $color-gray-50;
+  }
+  
+  &--hover tbody tr:hover {
+    background-color: lighten($color-primary, 45%);
+  }
+}
+
+// Badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: $space-1 $space-3;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-full;
+  
+  &--primary {
+    background-color: $color-primary-light;
+    color: $color-primary;
+  }
+  
+  &--success {
+    background-color: lighten($color-success, 40%);
+    color: darken($color-success, 10%);
+  }
+  
+  &--error {
+    background-color: lighten($color-error, 35%);
+    color: darken($color-error, 5%);
+  }
+  
+  &--warning {
+    background-color: lighten($color-warning, 35%);
+    color: darken($color-warning, 15%);
+  }
+  
+  &--neutral {
+    background-color: $color-gray-100;
+    color: $color-gray-700;
+  }
+}
+
+// Loading states
+.loading {
+  @include flex-center;
+  padding: $space-8;
+  color: $color-text-secondary;
+  
+  &__spinner {
+    width: $space-6;
+    height: $space-6;
+    border: 2px solid $color-gray-200;
+    border-top-color: $color-primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  &__text {
+    margin-left: $space-3;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton {
+  @include loading-skeleton;
+  border-radius: $radius-base;
+  
+  &--text {
+    height: 1em;
+    margin-bottom: $space-2;
+    
+    &:last-child {
+      margin-bottom: 0;
+      width: 70%;
+    }
+  }
+  
+  &--title {
+    height: 1.5em;
+    margin-bottom: $space-3;
+  }
+  
+  &--avatar {
+    width: $space-12;
+    height: $space-12;
+    border-radius: 50%;
+  }
+}
+
+// Alert/Toast
+.alert {
+  padding: $space-4;
+  border-radius: $radius-lg;
+  margin-bottom: $space-4;
+  
+  &--success {
+    background-color: lighten($color-success, 45%);
+    color: darken($color-success, 10%);
+    border: 1px solid lighten($color-success, 30%);
+  }
+  
+  &--error {
+    background-color: lighten($color-error, 40%);
+    color: darken($color-error, 5%);
+    border: 1px solid lighten($color-error, 25%);
+  }
+  
+  &--warning {
+    background-color: lighten($color-warning, 40%);
+    color: darken($color-warning, 15%);
+    border: 1px solid lighten($color-warning, 25%);
+  }
+  
+  &--info {
+    background-color: lighten($color-info, 45%);
+    color: darken($color-info, 10%);
+    border: 1px solid lighten($color-info, 30%);
+  }
+}
+
+// Dropdown
+.dropdown {
+  position: relative;
+  display: inline-block;
+  
+  &__toggle {
+    @include button-secondary;
+    
+    &::after {
+      content: '▼';
+      margin-left: $space-2;
+      font-size: $font-size-xs;
+    }
+  }
+  
+  &__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: $z-dropdown;
+    min-width: 200px;
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    box-shadow: $shadow-lg;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-$space-2);
+    @include transition();
+    
+    &.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+  
+  &__item {
+    display: block;
+    width: 100%;
+    padding: $space-3 $space-4;
+    color: $color-text-primary;
+    text-decoration: none;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    @include transition();
+    
+    &:hover {
+      background-color: $color-gray-50;
+    }
+    
+    &:first-child {
+      border-top-left-radius: $radius-md;
+      border-top-right-radius: $radius-md;
+    }
+    
+    &:last-child {
+      border-bottom-left-radius: $radius-md;
+      border-bottom-right-radius: $radius-md;
+    }
+  }
+}
+
+// Progress bar
+.progress {
+  width: 100%;
+  height: $space-2;
+  background-color: $color-gray-200;
+  border-radius: $radius-full;
+  overflow: hidden;
+  
+  &__bar {
+    height: 100%;
+    background-color: $color-primary;
+    @include transition(width);
+    
+    &--success {
+      background-color: $color-success;
+    }
+    
+    &--warning {
+      background-color: $color-warning;
+    }
+    
+    &--error {
+      background-color: $color-error;
+    }
+  }
+}
